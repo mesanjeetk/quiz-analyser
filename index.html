@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMR Quiz System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Setup Screen -->
+    <div id="setupScreen" class="screen active">
+        <div class="container">
+            <div class="header">
+                <h1>OMR Quiz System</h1>
+                <p class="subtitle">Professional Online Examination Platform</p>
+            </div>
+            
+            <div class="setup-card card">
+                <div class="card__body">
+                    <h2>Quiz Configuration</h2>
+                    <div class="form-group">
+                        <label for="questionCount" class="form-label">Number of Questions (1-180)</label>
+                        <input type="number" id="questionCount" class="form-control" min="1" max="100" placeholder="Enter number of questions">
+                        <div id="questionCountError" class="error-message hidden"></div>
+                    </div>
+                    <button id="startQuizBtn" class="btn btn--primary btn--full-width">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen hidden">
+        <div class="quiz-header">
+            <div class="container">
+                <div class="quiz-header-content">
+                    <h2>OMR Answer Sheet</h2>
+                    <div class="quiz-stats">
+                        <div class="timer">
+                            <span class="timer-label">Time:</span>
+                            <span id="timerDisplay">00:00:00</span>
+                        </div>
+                        <div class="progress">
+                            <span class="progress-label">Progress:</span>
+                            <span id="progressDisplay">0/0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="omr-sheet">
+                <div class="omr-instructions">
+                    <p><strong>Instructions:</strong> Fill in the appropriate bubble for each question. Only one answer per question.</p>
+                </div>
+                
+                <div id="questionGrid" class="question-grid">
+                    <!-- Questions will be dynamically generated here -->
+                </div>
+                
+                <div class="quiz-actions">
+                    <button id="submitQuizBtn" class="btn btn--primary btn--lg">Submit Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Answer Key Screen -->
+    <div id="answerKeyScreen" class="screen hidden">
+        <div class="container">
+            <div class="header">
+                <h2>Enter Answer Key</h2>
+                <p class="subtitle">Please fill in the correct answers for verification</p>
+            </div>
+            
+            <div class="omr-sheet">
+                <div class="omr-instructions">
+                    <p><strong>Instructions:</strong> Fill in the correct answer for each question.</p>
+                </div>
+                
+                <div id="answerKeyGrid" class="question-grid">
+                    <!-- Answer key grid will be generated here -->
+                </div>
+                
+                <div class="quiz-actions">
+                    <button id="submitAnswerKeyBtn" class="btn btn--primary btn--lg">Submit Answer Key</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen hidden">
+        <div class="container">
+            <div class="results-header">
+                <h2>Quiz Results</h2>
+                <div class="score-summary">
+                    <div class="score-card">
+                        <div class="score-main">
+                            <span id="totalScore">0</span>
+                            <span class="score-max">/ <span id="maxScore">0</span></span>
+                        </div>
+                        <div class="score-percentage">
+                            <span id="percentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="time-taken">
+                        <span class="time-label">Time Taken:</span>
+                        <span id="finalTime">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-stats">
+                <div class="stat-item stat-correct">
+                    <span class="stat-number" id="correctCount">0</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat-item stat-wrong">
+                    <span class="stat-number" id="wrongCount">0</span>
+                    <span class="stat-label">Wrong</span>
+                </div>
+                <div class="stat-item stat-skipped">
+                    <span class="stat-number" id="skippedCount">0</span>
+                    <span class="stat-label">Skipped</span>
+                </div>
+                <div class="stat-item stat-edited">
+                    <span class="stat-number" id="editedCount">0</span>
+                    <span class="stat-label">Edited</span>
+                </div>
+            </div>
+            
+            <div class="results-analysis">
+                <h3>Question Analysis</h3>
+                <div id="analysisGrid" class="analysis-grid">
+                    <!-- Analysis will be generated here -->
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button id="restartBtn" class="btn btn--primary">Start New Quiz</button>
+                <button id="exportBtn" class="btn btn--outline">Export Results</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen hidden">
+        <div class="container">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p>Processing your results...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+
+</html>
